@@ -20,18 +20,12 @@
     font-display: swap;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
+  html, body { min-height: 100%; }
   body {
     font-family: 'AbarHigh', 'Vazirmatn', Tahoma, sans-serif;
     background: #0a0e1a;
     color: #f5efe0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 24px;
+    overflow-x: hidden;
   }
   .sky {
     position: fixed;
@@ -63,8 +57,10 @@
   main {
     position: relative;
     z-index: 1;
-    text-align: center;
     max-width: 920px;
+    margin: 0 auto;
+    padding: 16vh 24px 14vh;
+    text-align: center;
     animation: rise 1.8s ease-out both;
   }
   @keyframes rise {
@@ -78,8 +74,63 @@
     color: #f5efe0;
     text-shadow: 0 0 42px rgba(150, 175, 255, 0.35);
   }
+  .lock { margin-top: 9vh; }
+  .lock-card {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 28px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    padding: 34px 26px 30px;
+    text-align: center;
+  }
+  .lock-emoji { font-size: 34px; margin-bottom: 16px; }
+  #lockForm { display: flex; flex-direction: column; gap: 12px; }
+  #lockInput {
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    padding: 13px 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f5efe0;
+    outline: none;
+  }
+  #lockInput::placeholder { color: rgba(245, 239, 224, 0.55); }
+  #lockInput:focus { border-color: rgba(245, 239, 224, 0.7); }
+  .hint { font-size: 0.85rem; color: rgba(245, 239, 224, 0.6); font-weight: 600; }
+  #lockForm button {
+    font: inherit;
+    font-weight: 800;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #3b5bdb, #1b44d6);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(27, 68, 214, 0.35);
+  }
+  #lockForm button:active { transform: scale(0.97); }
+  .lock-err { color: #ff8fa3; font-size: 0.85rem; font-weight: 700; margin: 12px 0 0; }
+  .shake { animation: shk 0.4s ease; }
+  @keyframes shk { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+  .letter {
+    white-space: pre-line;
+    text-align: right;
+    font-size: clamp(18px, 3.2vw, 24px);
+    line-height: 2.1;
+    color: #f5efe0;
+    animation: letterin 1.2s ease-out both;
+  }
+  @keyframes letterin {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .stars i, main { animation: none; }
+    .stars i, main, .letter { animation: none; }
     .stars, main { opacity: 1; }
   }
 </style>
@@ -89,7 +140,21 @@
   <div class="stars" id="stars"></div>
   <main>
     <h1>منو ببخش، و لطفا بهم<br>یک فرصت برای صحبت کردن بده<br>قول میدم همه چیز رو درست میکنم🤎🪷</h1>
+
+    <section class="lock">
+      <div class="lock-card" id="lockCard">
+        <div class="lock-emoji" id="lockEmoji">🔒</div>
+        <form id="lockForm">
+          <input id="lockInput" type="password" placeholder="رمز عبور" autocomplete="current-password">
+          <p class="hint">حیوونی که به من نسبت میدادی</p>
+          <button type="submit">باز کردن</button>
+        </form>
+        <p id="lockErr" class="lock-err" hidden>رمز اشتباه است؛ دوباره تلاش کنید.</p>
+        <div id="letter" class="letter" hidden></div>
+      </div>
+    </section>
   </main>
+  <script type="application/json" id="letterPayload">{"v":1,"iter":250000,"salt":"2vLTWfYN32vgQP7FWTkAnw==","iv":"u+41Bjd+iEPHv4+H","data":"L6Qa+C8tzqQ27qK0txvg50emqImGn7J68T0M17AWprvGT/RywZrw7I2yA5raDjYIpuO0clSroCLywm4iB2me5wEH8633TfC30SCuUIOz4nNbTR61aAXCYbfZkWSY5n29bQ8/JZ4nxlMr1JeSbpV1/MJKTnkq7VW9t+fYqJ2tW31QOs4fenPRbcLa3antr3ZWw5zy6ql4KKRZ2qpeDCGvq5iP5RZM6PdgEx4uQW5U87O/z81FHpO27AWRB1gLAYAvMKIrvgOHYdAnKL/1bOnU1VxCJxwbJdO2qStBgaqixnHrgdeGV2olxnbWojY7I1nK6WTOmIoy6JRLBDtXG4QY2cOkPu/7Aton9P3t8wyBpGaXouQmc2LJR/67/1YsMsZ0Zj18dKLZx2bOrlujrrUQQyG36ngBayiDZenRw4g/9QicajyiJvAs3/mDE32TbFnCat9LtaoGgaQdML3TMElxDrhWKZTddS+O/BSIRhzfUc3+lBr+dSgboCBMJYla5LpcBZrlzg5nCUyg9aKsis/48FWn043ir4uGKLxYJgmGFPteCq31ac4Sjj9/RNo5mmT1A3Q6CYyhuaY8iPh3sGvP2sk7KOrgjCSic1Kui7Lv74RolLs/A+fuEpcmgMiH9HFU9mosHrHM1AKgcWsGwroEseZpzFXZuUfOY0/yMi6H6EDbK2PfGssrtLs+rtaQo+jfS1v6MznAiUrd3Pqj9PfMrNbi+0PW18bNUlAUiHVK4A+4kxdoG8f+pPA6hvj2Gqhqs208i6N6eyC3PqvB+JpToJdE/i7gKNrSjD4GbcsIwNJjDgk0/6hEHg0ME5EiyqioL/+FIf8SlPOBZY4fTtbBGVjjYKMXIoGi5mNWNJtQv5aaNgUCl/nsB7GVzUyQhPAcunrCcngGWOJWtyeGFkENU0Id30BJNo3IV/L0tKGY0atGA3vWlkpx8GJlrPkL4CqvjCFVvBdEzeq6htNm8L9n4ncxWd9GGo1ZfkeCJcp74uPUUk1uHg8DIjNoKl9mL9scE+c4rcibpjvW+zSXqsMW/chi4EB7UmMwBNOBp2K1VzXhTRReAp9scs9HnqV+sqokPk2pXo4Q4nk76BCtuZlS/DTUECHJ8fmHmWY41iyr8lGCwN2Eyv2m9hb52WCG3TF5A1TAoQbZBXJy2YXonEmqprJxwA8plD+A7An5vSVGt4wbAdGyGPR6iNK59fN8jyogzaehAO8="}</script>
   <script>
     (function () {
       var box = document.getElementById('stars');
@@ -105,6 +170,52 @@
         s.style.animationDuration = (Math.random() * 3 + 3).toFixed(2) + 's';
         box.appendChild(s);
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var payload = JSON.parse(document.getElementById('letterPayload').textContent);
+      function b64dec(s) { var bin = atob(s); var arr = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return arr; }
+      function b64enc(buf) { var bytes = new Uint8Array(buf); var bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
+      async function decryptWith(key) {
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64dec(payload.iv) }, key, b64dec(payload.data));
+        return new TextDecoder().decode(plain);
+      }
+      function showLetter(text) {
+        var letter = document.getElementById('letter');
+        letter.textContent = text;
+        letter.hidden = false;
+        document.getElementById('lockForm').style.display = 'none';
+        document.getElementById('lockErr').hidden = true;
+        document.getElementById('lockEmoji').style.display = 'none';
+      }
+      async function trySaved() {
+        var saved = sessionStorage.getItem('bebakhsh-key');
+        if (!saved) return;
+        try {
+          var key = await crypto.subtle.importKey('raw', b64dec(saved), { name: 'AES-GCM' }, false, ['decrypt']);
+          showLetter(await decryptWith(key));
+        } catch (e) { sessionStorage.removeItem('bebakhsh-key'); }
+      }
+      document.getElementById('lockForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        var pw = document.getElementById('lockInput').value;
+        var err = document.getElementById('lockErr');
+        try {
+          var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+          var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64dec(payload.salt), iterations: payload.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+          var text = await decryptWith(key);
+          var raw = await crypto.subtle.exportKey('raw', key);
+          sessionStorage.setItem('bebakhsh-key', b64enc(raw));
+          err.hidden = true;
+          showLetter(text);
+        } catch (e) {
+          err.hidden = false;
+          var card = document.getElementById('lockCard');
+          card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        }
+      });
+      trySaved();
     })();
   </script>
 </body>

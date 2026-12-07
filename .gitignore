@@ -1,0 +1,4 @@
+# Plaintext sources — never commit to the public repo.
+letter.txt
+index.template.html
+build-letter.mjs
